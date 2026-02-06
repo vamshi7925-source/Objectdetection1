@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+        <title>Web Button Example</title>
+    </head>
+    <body>
+        <h2>Click the Button</h2>
+        <form action="/clicked" method="post">
+            <button type="submit">Click Me!</button>
+        </form>
+    </body>
+    </html>
