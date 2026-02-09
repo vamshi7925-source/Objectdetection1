@@ -397,6 +397,7 @@ cv2.destroyAllWindows()
 print("Finished")"""
 
 
+
 from ultralytics import YOLO
 import cv2
 import csv

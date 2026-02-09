@@ -1,0 +1,62 @@
+<!--<!DOCTYPE html>
+<html>
+<head>
+    <title>Control Panel</title>
+    <style>
+        body { text-align: center; padding-top: 50px; font-family: sans-serif; }
+        button { padding: 20px 40px; font-size: 20px; cursor: pointer; background: #28a745; color: white; border: none; border-radius: 5px; }
+        button:active { background: #218838; }
+    </style>
+</head>
+<body>
+    <h1>Object Detection System</h1>
+    <button onclick="runPython()">START DETECTION</button>
+    <p id="status">Status: Waiting...</p>
+
+    <script>
+        function runPython() {
+            document.getElementById('status').innerText = "Status: Code is running...";
+
+            // This tells the Python Bridge to run the script
+            fetch('/run-script')
+                .then(response => console.log("Success"))
+                .catch(error => console.log("Error:", error));
+        }
+    </script>
+</body>
+</html>-->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>YOLO Detection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>YOLO Object Detection</h1>
+    <p>Click the button to start detection and save results to Google Drive.</p>
+    <form action="/start" method="post">
+        <button type="submit">Start Detection</button>
+    </form>
+</body>
+</html>

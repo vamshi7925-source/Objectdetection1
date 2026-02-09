@@ -1,58 +1,47 @@
 """from flask import Flask, render_template
-import webbrowser
-import threading
+import subprocess
+import os
 
 app = Flask(__name__)
+
+PROJECT_PATH = r"C:\Users\dell\PycharmProjects\objectdetection1"
 
 @app.route("/")
 def home():
-    return render_template("index.html")
+    return render_template("index.html")  # Flask looks in 'templates' folder
 
-@app.route("/start", methods=["POST"])
-def start():
-    return "Detection started (backend will be connected next)"
-
-def open_browser():
-    webbrowser.open_new("http://127.0.0.1:5000")
+@app.route("/run", methods=["POST"])
+def run_object_detection():
+    subprocess.Popen(["python", "detect.py"], cwd=PROJECT_PATH)
+    return "✅ Object Detection Started!"
 
 if __name__ == "__main__":
-    threading.Timer(1, open_browser).start()
-    app.run(debug=True)
-"""
+    app.run(debug=True)"""
 
-from flask import Flask, render_template_string
+
+from flask import Flask, render_template, redirect
 import threading
-
-from detection import run_detection  # 👈 your detection file
+import subprocess
+import sys
 
 app = Flask(__name__)
 
-@app.route('/')
-def home():
-    html = """
-    <!DOCTYPE html>
-    <html>
-    <head>
-        <title>Object Detection</title>
-    </head>
-    <body>
-        <h2>Object Detection Control</h2>
-        <form action="/start" method="post">
-            <button type="submit">Start Detection</button>
-        </form>
-    </body>
-    </html>
-    """
-    return render_template_string(html)
+# Function to run your existing detection and saving scripts
+def run_detection():
+    # You can run both scripts sequentially
+    subprocess.run([sys.executable, "detection.py"])
+    subprocess.run([sys.executable, "saving.py"])
 
-@app.route('/start', methods=['POST'])
+@app.route("/")
+def index():
+    return render_template("index.html")
+
+@app.route("/start", methods=["POST"])
 def start_detection():
-    # Run detection in background thread
-    thread = threading.Thread(target=run_detection)
-    thread.start()
+    # Run detection in a separate thread so Flask doesn't freeze
+    threading.Thread(target=run_detection).start()
+    return "<h3>Detection started! Check your webcam and Google Drive.</h3>"
 
-    return "<h3>Detection started in background. You can close this page.</h3>"
-
-if __name__ == '__main__':
+if __name__ == "__main__":
     app.run(debug=True)
 
